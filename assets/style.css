@@ -10,6 +10,8 @@
   --blue-deep: #23466a;
   --blue-soft: #dce6ef;
   --side: 232px;
+  /* left gutter: room for the nav labels to slide out without covering content */
+  --gutter: clamp(268px, 21vw, 300px);
   --serif: "Cormorant Garamond", Georgia, serif;
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --ease: cubic-bezier(.2, .7, .1, 1);
@@ -29,7 +31,7 @@ strong { font-weight: 600; }
 /* ---------- SECTION NAV (dashes, labels on hover) ---------- */
 .side-nav {
   position: fixed; left: 0; top: 50%; transform: translateY(-50%); z-index: 20;
-  display: flex; flex-direction: column; gap: 2px; padding: 16px 16px 16px 26px;
+  display: flex; flex-direction: column; gap: 2px; padding: 16px 16px 16px 22px;
 }
 .side-nav a {
   display: flex; align-items: center; gap: 14px; height: 30px;
@@ -82,7 +84,7 @@ main { margin-left: 0; }
 @keyframes drift { from { transform: translateX(-12%); } to { transform: translateX(12%); } }
 
 .hero-copy {
-  position: absolute; left: max(96px, 7vw); right: 24px; top: 17vh;
+  position: absolute; left: var(--gutter); right: 24px; top: 17vh;
   max-width: 660px; color: #fff; will-change: transform, opacity;
 }
 .hero h1 {
@@ -126,7 +128,7 @@ main { margin-left: 0; }
 @keyframes cue { 0% { opacity: 0; transform: translateY(0); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
 
 /* ---------- SECTIONS ---------- */
-.section { padding: 72px clamp(24px, 7vw, 110px) 72px max(96px, 7vw); max-width: 1320px; }
+.section { padding: 72px clamp(24px, 6vw, 110px) 72px var(--gutter); max-width: 1480px; }
 /* thin divider between sections, aligned with the content */
 .section::before { content: ""; display: block; height: 1px; background: #c9d5e0; margin: -72px 0 72px; }
 #experience { padding-top: 40px; }
